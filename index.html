@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Nexo Music: escucha previews, organiza tu biblioteca y mezcla stems locales.">
+  <title>Nexo Music — escucha y crea</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#inicio" aria-label="Nexo Music inicio"><span class="brand-mark">N</span><span>NEXO<span class="brand-light">MUSIC</span></span></a>
+      <div class="side-label">TU ESPACIO</div>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <button class="nav-item active" data-view="home"><span class="nav-icon">◈</span> Inicio</button>
+        <button class="nav-item" data-view="library"><span class="nav-icon">▤</span> Mi biblioteca</button>
+        <button class="nav-item" data-view="splitter"><span class="nav-icon">◉</span> Studio / Stems <span class="new-pill">NEW</span></button>
+      </nav>
+      <div class="sidebar-divider"></div>
+      <div class="side-label">TUS PLAYLISTS</div>
+      <button class="playlist-link"><span class="playlist-dot dot-purple"></span> En rotación</button>
+      <button class="playlist-link"><span class="playlist-dot dot-orange"></span> Noche tranquila</button>
+      <button class="playlist-link"><span class="playlist-dot dot-blue"></span> Para descubrir</button>
+      <button class="create-playlist" id="createPlaylist"><span>＋</span> Crear playlist</button>
+      <div class="sidebar-bottom"><div class="online-dot"></div><span>Conectado a internet</span><span class="sidebar-version">BETA</span></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="history-buttons"><button aria-label="Atrás">‹</button><button aria-label="Adelante">›</button></div>
+        <label class="search-box"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Busca música, artistas o álbumes..." autocomplete="off"><kbd>↵</kbd></label>
+        <button class="profile-button" title="Perfil">M</button>
+      </header>
+
+      <section class="view active-view" id="homeView">
+        <div class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> TU SONIDO, SIN LÍMITES</div><h1>La música te<br>conecta <span class="gradient-text">con todo.</span></h1><p class="hero-copy">Encuentra tu próxima canción favorita. Luego llévala al estudio.</p></div><div class="hero-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-disc"><div class="disc-center"></div></div><span class="art-spark spark-one">✳</span><span class="art-spark spark-two">✦</span></div></div>
+        <div class="quick-actions"><button class="action-card search-action" id="exploreButton"><span class="action-icon">⌕</span><span><b>Explorar música</b><small>Busca previews para escuchar online</small></span><span class="card-arrow">↗</span></button><button class="action-card studio-action" id="studioButton"><span class="action-icon">◉</span><span><b>Entra al Studio</b><small>Mezcla tus pistas y stems locales</small></span><span class="card-arrow">↗</span></button></div>
+        <section class="content-section"><div class="section-heading"><div><div class="eyebrow small-eyebrow">A UN CLIC</div><h2>Descubre música</h2></div><span class="section-note">Previews online · iTunes</span></div><div id="resultsGrid" class="track-grid"></div><div id="emptySearch" class="empty-state"><span class="empty-icon">♫</span><b>Tu siguiente obsesión empieza aquí</b><p>Busca un artista, canción o género arriba.</p></div><div id="loadingState" class="loading-state hidden">Buscando canciones<span class="loading-dots">•••</span></div></section>
+        <div class="notice"><span class="notice-icon">i</span><p>Los resultados online son <b>previews oficiales de hasta 30 segundos</b>. Para reproducir canciones completas, agrega archivos de audio propios.</p></div>
+      </section>
+
+      <section class="view hidden-view" id="libraryView">
+        <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> TU COLECCIÓN</div><h1>Mi biblioteca</h1><p>Tu música local, lista para sonar.</p></div>
+        <div class="library-toolbar"><div><b id="libraryCount">0 canciones</b><span> · guardadas en este dispositivo</span></div><button class="primary-button" id="addMusicButton">＋ Agregar música</button><input id="localAudioInput" type="file" accept="audio/*,.m4a,.mp3,.wav,.flac,.ogg" multiple hidden></div>
+        <div class="table-head"><span>#</span><span>TÍTULO</span><span>FORMATO</span><span>ACCIÓN</span></div><div id="libraryList" class="library-list"></div><div id="libraryEmpty" class="library-empty"><span>♫</span><h3>Tu biblioteca está esperando</h3><p>Agrega archivos de audio desde tu dispositivo para escucharlos aquí.</p><button class="outline-button" id="addMusicEmpty">Elegir archivos</button></div>
+      </section>
+
+      <section class="view hidden-view" id="splitterView">
+        <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> NEXO STUDIO</div><h1>Separa. <span class="gradient-text">Siente.</span> Mezcla.</h1><p>Un espacio para trabajar con tus pistas de audio.</p></div>
+        <div class="splitter-banner"><div class="banner-symbol">◉</div><div><h2>Tu música, en capas</h2><p>Carga stems que ya tengas y controla cada pista en una mezcla sincronizada.</p></div><span class="banner-tag">STEM MIXER</span></div>
+        <div class="splitter-grid"><div class="splitter-panel upload-panel"><div class="panel-title"><div><span class="panel-kicker">01 / IMPORTAR</span><h3>Agrega tus stems</h3></div><span class="panel-icon">↥</span></div><label class="drop-zone" id="dropZone"><input id="stemInput" type="file" accept="audio/*,.m4a,.mp3,.wav,.flac,.ogg" multiple hidden><span class="upload-cloud">↑</span><b>Arrastra tus pistas aquí</b><span>o <u>explora archivos</u> en tu dispositivo</span><small>Selecciona varias pistas para mezclarlas juntas</small></label><div class="api-note"><span>ⓘ</span><p><b>Sobre BandLab Splitter</b><br>No hay una API pública documentada de BandLab Splitter para integrarla aquí. No automatizamos su web ni enviamos tus archivos a un servicio no autorizado. Puedes separar tus pistas en BandLab y cargar los stems descargados aquí.</p></div></div>
+          <div class="splitter-panel mixer-panel"><div class="panel-title"><div><span class="panel-kicker">02 / MEZCLAR</span><h3>Tu mezcla</h3></div><div class="mixer-controls"><button class="round-control" id="stopStems" title="Detener">■</button><button class="round-control play-control" id="playStems" title="Reproducir stems">▶</button></div></div><div id="stemList" class="stem-list"><div class="stem-empty"><span>〰</span><b>Aún no hay pistas</b><small>Importa tus stems para empezar a mezclar.</small></div></div><div class="mixer-footer"><span><i class="online-dot"></i> MEZCLA LOCAL</span><span id="stemCount">0 PISTAS</span></div></div></div>
+      </section>
+    </main>
+
+    <footer class="player-bar"><div class="now-playing"><div class="now-art" id="nowArt"><span>♫</span></div><div class="now-meta"><b id="nowTitle">Nada reproduciéndose</b><span id="nowArtist">Elige una canción para empezar</span></div><button class="like-button" id="likeButton" title="Guardar">♡</button></div><div class="player-center"><div class="player-controls"><button id="shuffleButton" aria-label="Aleatorio">⤨</button><button id="previousButton" aria-label="Anterior">◀|</button><button class="main-play" id="mainPlayButton" aria-label="Reproducir">▶</button><button id="nextButton" aria-label="Siguiente">|▶</button><button id="repeatButton" aria-label="Repetir">⟳</button></div><div class="progress-row"><span id="currentTime">0:00</span><input id="progressSlider" type="range" min="0" max="100" value="0" aria-label="Progreso"><span id="duration">0:00</span></div></div><div class="player-extra"><span class="volume-icon">◖</span><input id="volumeSlider" type="range" min="0" max="1" step="0.01" value="0.75" aria-label="Volumen"><span class="queue-icon">☷</span></div></footer>
+  </div>
+  <audio id="audioPlayer" preload="metadata"></audio>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
